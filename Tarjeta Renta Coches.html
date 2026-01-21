@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Renta de Coches</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            width: 400px;
+            background: linear-gradient(145deg, #1c1c1c 0%, #0a0a0a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c0c0c0, #ffffff, #c0c0c0);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .logo {
+            font-size: 48px;
+            color: #c0c0c0;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(192, 192, 192, 0.5));
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #c0c0c0;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .service-title {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .features {
+            margin-bottom: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border-left: 3px solid #c0c0c0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(5px);
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            color: #c0c0c0;
+            margin-right: 15px;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .feature-text {
+            color: #e0e0e0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rental-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-box {
+            flex: 1;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .option-box:hover {
+            border-color: #c0c0c0;
+            box-shadow: 0 5px 20px rgba(192, 192, 192, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .option-icon {
+            font-size: 28px;
+            color: #c0c0c0;
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .card-footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: #c0c0c0;
+            font-size: 13px;
+        }
+
+        .contact-item i {
+            margin-right: 8px;
+            color: #ffffff;
+        }
+
+        .cta-button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #c0c0c0 0%, #ffffff 100%);
+            color: #000000;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(192, 192, 192, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(192, 192, 192, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+            </div>
+            <div class="company-name">Premium Rent</div>
+            <div class="tagline">Tu solución de movilidad</div>
+        </div>
+
+        <div class="card-body">
+            <div class="service-title">Servicio de Renta de Vehículos</div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <div class="feature-text">
+                        <strong>¿Tu coche en el taller?</strong><br>
+                        Te proporcionamos un vehículo de sustitución
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-text">
+                        <strong>Solución inmediata</strong><br>
+                        Cuando no puedas usar tu vehículo propio
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="feature-text">
+                        <strong>Flota premium</strong><br>
+                        Vehículos modernos y bien mantenidos
+                    </div>
+                </div>
+            </div>
+
+            <div class="rental-options">
+                <div class="option-box">
+                    <div class="option-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="option-label">Por Horas</div>
+                </div>
+
+                <div class="option-box">
+                    <div class="option-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="option-label">Por Días</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+34 900 123 456</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@premiumrent.com</span>
+                </div>
+            </div>
+            <button class="cta-button">Reservar Ahora</button>
+        </div>
+    </div>
+</body>
+</html>
